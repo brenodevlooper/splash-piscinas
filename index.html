@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Piscinas Splash — Design sofisticado, formas arredondadas e qualidade garantida. Cachoeiro de Itapemirim - ES. Linhas Tradicional, Bonaire e Tropical.">
+  <title>Piscinas Splash | Design Sofisticado — Cachoeiro de Itapemirim</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#04080f',
+              900: '#0a1628',
+              800: '#0d1f40',
+              700: '#122a55',
+              600: '#1a3a6e',
+            },
+            gold: {
+              300: '#f5e098',
+              400: '#ecd060',
+              500: '#d4af37',
+              600: '#c9a440',
+              700: '#a87e1a',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #04080f; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
+
+    /* Gold shimmer text */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #c9a440 0%, #f5e098 25%, #d4af37 50%, #f5e098 75%, #c9a440 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Particle float */
+    @keyframes float-particle {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Wave scroll */
+    @keyframes wave-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .wave-anim { animation: wave-scroll 14s linear infinite; }
+
+    /* Vertical line pulse */
+    @keyframes line-pulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+    .line-pulse { animation: line-pulse 2s ease-in-out infinite; }
+
+    /* Gold border glow on hover */
+    .card-glow {
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: border-color 0.4s, box-shadow 0.4s, transform 0.15s ease;
+    }
+    .card-glow:hover {
+      border-color: rgba(212,175,55,0.6);
+      box-shadow: 0 0 40px rgba(212,175,55,0.12), 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* Tilt preserve-3d */
+    .tilt { transform-style: preserve-3d; }
+
+    /* Gallery drag cursor */
+    .drag-gallery { cursor: grab; user-select: none; }
+    .drag-gallery:active { cursor: grabbing; }
+
+    /* Gold underline expand */
+    .gold-line {
+      display: block;
+      height: 1px;
+      background: #d4af37;
+      width: 32px;
+      transition: width 0.4s ease;
+    }
+    .group:hover .gold-line { width: 64px; }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: #d4af37;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Process step connector */
+    .step-connector {
+      background: linear-gradient(to bottom, rgba(212,175,55,0.6), rgba(212,175,55,0));
+    }
+
+    /* Map dark filter */
+    .map-dark { filter: invert(92%) hue-rotate(180deg) saturate(0.7) brightness(0.9); }
+
+    /* WhatsApp pulse */
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 8px 40px rgba(37,211,102,0.8), 0 0 0 12px rgba(37,211,102,0.07); }
+    }
+    .wa-btn { animation: wa-pulse 2.5s ease infinite; }
+
+    /* Diamond decoration */
+    @keyframes diamond-spin {
+      from { transform: translate(-50%, -50%) rotate(45deg); }
+      to   { transform: translate(-50%, -50%) rotate(405deg); }
+    }
+  </style>
+</head>
+
+<body class="bg-navy-900 font-sans overflow-x-hidden">
+
+  <!-- ==================== CAUSTIC CANVAS ==================== -->
+  <canvas id="causticCanvas" class="fixed inset-0 pointer-events-none z-0" style="opacity:0.55;"></canvas>
+
+  <!-- ==================== WHATSAPP FLOAT ==================== -->
+  <div class="fixed bottom-7 right-7 z-50">
+    <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+       class="wa-btn flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white px-5 py-3.5 rounded-full font-bold text-sm transition-colors duration-300">
+      <i class="fab fa-whatsapp text-xl"></i>
+      <span class="hidden sm:inline tracking-wide">Solicitar Orçamento</span>
+    </a>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" class="fixed inset-x-0 top-0 z-40 transition-all duration-400 py-6">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative w-8 h-8">
+          <div class="absolute inset-0 border border-gold-500 rotate-45 transition-transform duration-500 group-hover:rotate-[225deg]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-2 h-2 bg-gold-500 rotate-45"></div>
+          </div>
+        </div>
+        <span class="font-display text-xl font-bold text-white">
+          Piscinas <em class="not-italic text-gold-500">Splash</em>
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden lg:flex items-center gap-10">
+        <li><a href="#sobre"    class="nav-link text-white/65 text-sm font-medium hover:text-gold-400 transition-colors tracking-widest uppercase">Sobre</a></li>
+        <li><a href="#linhas"   class="nav-link text-white/65 text-sm font-medium hover:text-gold-400 transition-colors tracking-widest uppercase">Linhas</a></li>
+        <li><a href="#processo" class="nav-link text-white/65 text-sm font-medium hover:text-gold-400 transition-colors tracking-widest uppercase">Processo</a></li>
+        <li><a href="#galeria"  class="nav-link text-white/65 text-sm font-medium hover:text-gold-400 transition-colors tracking-widest uppercase">Galeria</a></li>
+        <li><a href="#contato"  class="nav-link text-white/65 text-sm font-medium hover:text-gold-400 transition-colors tracking-widest uppercase">Contato</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <a href="tel:+5528999523778"
+         class="hidden lg:flex items-center gap-2 border border-gold-500/60 text-gold-400 px-6 py-2.5 text-xs tracking-widest uppercase font-bold hover:bg-gold-500 hover:text-navy-900 transition-all duration-300">
+        <i class="fas fa-phone text-xs"></i> Orçamento Grátis
+      </a>
+
+      <!-- Burger -->
+      <button id="burgerBtn" class="lg:hidden text-white/80 p-2 hover:text-gold-400 transition-colors">
+        <i class="fas fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden mx-6 mt-3 border border-gold-500/25 bg-navy-950/97 backdrop-blur-xl">
+      <div class="p-6 flex flex-col gap-1">
+        <a href="#sobre"    class="py-3 border-b border-white/5 text-white/60 text-xs tracking-widest uppercase hover:text-gold-400 transition-colors" onclick="closeMob()">Sobre</a>
+        <a href="#linhas"   class="py-3 border-b border-white/5 text-white/60 text-xs tracking-widest uppercase hover:text-gold-400 transition-colors" onclick="closeMob()">Linhas</a>
+        <a href="#processo" class="py-3 border-b border-white/5 text-white/60 text-xs tracking-widest uppercase hover:text-gold-400 transition-colors" onclick="closeMob()">Processo</a>
+        <a href="#galeria"  class="py-3 border-b border-white/5 text-white/60 text-xs tracking-widest uppercase hover:text-gold-400 transition-colors" onclick="closeMob()">Galeria</a>
+        <a href="#contato"  class="py-3 border-b border-white/5 text-white/60 text-xs tracking-widest uppercase hover:text-gold-400 transition-colors" onclick="closeMob()">Contato</a>
+        <a href="https://wa.me/5528999523778" target="_blank"
+           class="mt-4 text-center bg-gold-500 text-navy-900 py-4 font-black text-xs tracking-widest uppercase hover:bg-gold-400 transition-colors">
+          Solicitar Orçamento
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+
+    <!-- Background image + overlay -->
+    <div class="absolute inset-0">
+      <img id="heroBg"
+           src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=1920&q=90"
+           class="w-full h-full object-cover"
+           alt="Piscina de luxo Splash">
+      <div class="absolute inset-0" style="background: linear-gradient(115deg, rgba(4,8,15,0.94) 0%, rgba(10,22,40,0.82) 45%, rgba(0,0,0,0.65) 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(4,8,15,0.9) 0%, transparent 50%);"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div id="particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-24 w-full">
+      <div class="max-w-3xl">
+
+        <!-- Label -->
+        <div id="h-label" class="flex items-center gap-3 mb-10" style="opacity:0; transform:translateY(-20px);">
+          <div class="h-px w-14 bg-gold-500"></div>
+          <span class="text-gold-400 text-xs font-semibold tracking-[0.35em] uppercase">Cachoeiro de Itapemirim · Espírito Santo</span>
+        </div>
+
+        <!-- Title -->
+        <h1 id="h-title" class="font-display font-black text-white leading-none mb-8" style="font-size: clamp(2.8rem, 6vw, 5rem); opacity:0; transform:translateY(30px);">
+          Sua Área de Lazer<br>
+          <span class="gold-shimmer">Nunca Mais Vai</span><br>
+          Ser a Mesma
+        </h1>
+
+        <!-- Sub -->
+        <p id="h-sub" class="text-white/65 text-lg md:text-xl leading-relaxed max-w-lg mb-14" style="opacity:0; transform:translateY(30px);">
+          A Splash cria piscinas com design sofisticado, formas arredondadas e acabamento impecável — feitas para durar e encantar.
+        </p>
+
+        <!-- CTAs -->
+        <div id="h-ctas" class="flex flex-wrap gap-4" style="opacity:0; transform:translateY(30px);">
+          <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+             class="magnetic flex items-center gap-3 bg-gold-500 text-navy-900 px-9 py-4 font-black text-xs tracking-widest uppercase hover:bg-gold-400 transition-colors duration-300"
+             style="box-shadow: 0 0 50px rgba(212,175,55,0.35);">
+            <i class="fab fa-whatsapp text-base"></i> Solicitar Orçamento
+          </a>
+          <a href="#linhas"
+             class="flex items-center gap-3 border border-white/25 text-white px-9 py-4 font-semibold text-xs tracking-widest uppercase hover:border-gold-500/70 hover:text-gold-400 transition-all duration-300">
+            Nossas Linhas <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Animated wave bottom -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height:0;">
+      <div class="wave-anim" style="display:flex; width:200%;">
+        <svg viewBox="0 0 1440 80" class="w-1/2 flex-shrink-0" preserveAspectRatio="none">
+          <path d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1300,60 1380,20 1440,40 L1440,80 L0,80Z" fill="#04080f"/>
+        </svg>
+        <svg viewBox="0 0 1440 80" class="w-1/2 flex-shrink-0" preserveAspectRatio="none">
+          <path d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 C1300,60 1380,20 1440,40 L1440,80 L0,80Z" fill="#04080f"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-20 right-8 flex flex-col items-center gap-3 select-none">
+      <span class="text-white/30 text-xs tracking-[0.3em] uppercase font-medium" style="writing-mode:vertical-rl;">Scroll</span>
+      <div class="w-px h-14 line-pulse" style="background: linear-gradient(to bottom, #d4af37, transparent);"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST BAR ==================== -->
+  <section class="bg-navy-950 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 border border-gold-500/15">
+
+        <div class="trust-item p-8 lg:p-10 text-center border-r border-b lg:border-b-0 border-gold-500/15 group hover:bg-navy-800/40 transition-colors duration-300 cursor-default">
+          <div class="text-gold-500 text-xl mb-4 transition-transform duration-300 group-hover:scale-125">◆</div>
+          <div class="font-display text-4xl lg:text-5xl font-black text-white mb-1 tabular-nums" data-count="15">0</div>
+          <div class="text-white/35 text-xs tracking-widest uppercase mt-1">Anos de Experiência</div>
+        </div>
+
+        <div class="trust-item p-8 lg:p-10 text-center border-b lg:border-b-0 lg:border-r border-gold-500/15 group hover:bg-navy-800/40 transition-colors duration-300 cursor-default">
+          <div class="text-gold-500 text-xl mb-4 transition-transform duration-300 group-hover:scale-125">◆</div>
+          <div class="font-display text-4xl lg:text-5xl font-black text-white mb-1 tabular-nums" data-count="500">0</div>
+          <div class="text-white/35 text-xs tracking-widest uppercase mt-1">Piscinas Entregues</div>
+        </div>
+
+        <div class="trust-item p-8 lg:p-10 text-center border-r border-gold-500/15 group hover:bg-navy-800/40 transition-colors duration-300 cursor-default">
+          <div class="text-gold-500 text-xl mb-4 transition-transform duration-300 group-hover:scale-125">◆</div>
+          <div class="font-display text-4xl lg:text-5xl font-black text-white mb-1 tabular-nums" data-count="3">0</div>
+          <div class="text-white/35 text-xs tracking-widest uppercase mt-1">Linhas Exclusivas</div>
+        </div>
+
+        <div class="trust-item p-8 lg:p-10 text-center group hover:bg-navy-800/40 transition-colors duration-300 cursor-default">
+          <div class="text-gold-500 text-xl mb-4 transition-transform duration-300 group-hover:scale-125">◆</div>
+          <div class="font-display text-4xl lg:text-5xl font-black text-white mb-1">100%</div>
+          <div class="text-white/35 text-xs tracking-widest uppercase mt-1">Controle de Qualidade</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE ==================== -->
+  <section id="sobre" class="py-32 bg-navy-900 relative overflow-hidden">
+    <!-- Left accent line -->
+    <div class="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-56" style="background: linear-gradient(to bottom, transparent, #d4af37, transparent);"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+        <!-- Image -->
+        <div class="about-img relative" style="opacity:0; transform:translateX(-50px);">
+          <div class="relative overflow-hidden" style="height: 580px;">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                 alt="Piscina Splash sofisticada">
+            <!-- Gold frame offset -->
+            <div class="absolute inset-0 border border-gold-500/15 pointer-events-none"></div>
+          </div>
+          <div class="absolute -bottom-5 -right-5 w-full h-full border border-gold-500/20 pointer-events-none -z-10"></div>
+          <!-- Badge -->
+          <div class="absolute -bottom-8 -left-8 hidden lg:block bg-navy-950 border border-gold-500/40 p-6"
+               style="box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+            <div class="font-display text-3xl font-black text-gold-500 leading-none">15+</div>
+            <div class="text-white/40 text-xs tracking-widest uppercase mt-1">Anos no mercado</div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content" style="opacity:0; transform:translateX(50px);">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="h-px w-10 bg-gold-500"></div>
+            <span class="text-gold-400 text-xs tracking-[0.3em] uppercase font-semibold">Sobre a Splash</span>
+          </div>
+
+          <h2 class="font-display font-black text-white mb-8 leading-tight" style="font-size: clamp(2rem, 3.5vw, 2.8rem);">
+            Sofisticação que<br>
+            <span class="gold-shimmer">Conquista.</span><br>
+            Qualidade que Garante.
+          </h2>
+
+          <p class="text-white/55 leading-relaxed mb-5">
+            A Splash não fabrica piscinas comuns. Cada projeto passa por um rigoroso processo de controle de qualidade — da concepção ao acabamento final.
+          </p>
+          <p class="text-white/55 leading-relaxed mb-10">
+            Design elegante, formas arredondadas e tendências criativas que transformam qualquer espaço num local de desejo. Disponíveis em diferentes tamanhos, adaptamos ao seu espaço sem abrir mão da beleza.
+          </p>
+
+          <!-- Values grid -->
+          <div class="grid grid-cols-2 gap-3 mb-12">
+            <div class="border border-gold-500/20 p-5 hover:border-gold-500/50 transition-colors duration-300 group/v">
+              <i class="fas fa-gem text-gold-500 text-sm mb-3 block group-hover/v:scale-110 transition-transform"></i>
+              <h4 class="text-white text-sm font-semibold mb-1">Design Exclusivo</h4>
+              <p class="text-white/40 text-xs leading-relaxed">Formas arredondadas e tendências internacionais.</p>
+            </div>
+            <div class="border border-gold-500/20 p-5 hover:border-gold-500/50 transition-colors duration-300 group/v">
+              <i class="fas fa-shield-alt text-gold-500 text-sm mb-3 block group-hover/v:scale-110 transition-transform"></i>
+              <h4 class="text-white text-sm font-semibold mb-1">Qualidade Total</h4>
+              <p class="text-white/40 text-xs leading-relaxed">Controle rigoroso em cada etapa da produção.</p>
+            </div>
+            <div class="border border-gold-500/20 p-5 hover:border-gold-500/50 transition-colors duration-300 group/v">
+              <i class="fas fa-ruler-combined text-gold-500 text-sm mb-3 block group-hover/v:scale-110 transition-transform"></i>
+              <h4 class="text-white text-sm font-semibold mb-1">Múltiplos Tamanhos</h4>
+              <p class="text-white/40 text-xs leading-relaxed">Adaptamos ao seu espaço com toda a beleza.</p>
+            </div>
+            <div class="border border-gold-500/20 p-5 hover:border-gold-500/50 transition-colors duration-300 group/v">
+              <i class="fas fa-map-marker-alt text-gold-500 text-sm mb-3 block group-hover/v:scale-110 transition-transform"></i>
+              <h4 class="text-white text-sm font-semibold mb-1">Atendimento Local</h4>
+              <p class="text-white/40 text-xs leading-relaxed">Cachoeiro de Itapemirim e toda a região.</p>
+            </div>
+          </div>
+
+          <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+             class="magnetic inline-flex items-center gap-3 bg-gold-500 text-navy-900 px-9 py-4 font-black text-xs tracking-widest uppercase hover:bg-gold-400 transition-colors duration-300"
+             style="box-shadow: 0 0 40px rgba(212,175,55,0.25);">
+            <i class="fab fa-whatsapp"></i> Falar Conosco
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LINHAS ==================== -->
+  <section id="linhas" class="py-32 relative overflow-hidden" style="background: #04080f;">
+    <!-- Gold grid pattern -->
+    <div class="absolute inset-0 opacity-[0.04]"
+         style="background-image: repeating-linear-gradient(0deg, #d4af37 0, #d4af37 1px, transparent 0, transparent 60px),
+                                  repeating-linear-gradient(90deg, #d4af37 0, #d4af37 1px, transparent 0, transparent 60px);">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+      <div class="text-center mb-20">
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <div class="h-px w-12 bg-gold-500"></div>
+          <span class="text-gold-400 text-xs tracking-[0.35em] uppercase font-semibold">Produtos</span>
+          <div class="h-px w-12 bg-gold-500"></div>
+        </div>
+        <h2 class="font-display font-black text-white mb-4 leading-tight" style="font-size: clamp(2rem, 4vw, 3.2rem);">
+          Três Linhas. Um Padrão<br>
+          <span class="gold-shimmer">de Excelência.</span>
+        </h2>
+        <p class="text-white/40 max-w-md mx-auto text-sm leading-relaxed">
+          Cada linha foi criada para um estilo de vida diferente. Qual foi feita para você?
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-start">
+
+        <!-- Card 01 — Tradicional -->
+        <div class="tilt card-glow bg-navy-900 overflow-hidden group"
+             data-card style="opacity:0; transform:translateY(60px);">
+          <div class="relative overflow-hidden" style="height:260px;">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                 alt="Piscina Tradicional Splash">
+            <div class="absolute inset-0" style="background: linear-gradient(to top, #0a1628 0%, transparent 60%);"></div>
+            <div class="absolute top-4 right-4 border border-gold-500/50 text-gold-400 text-xs px-3 py-1 tracking-widest font-semibold">01</div>
+          </div>
+          <div class="p-8">
+            <span class="gold-line mb-5"></span>
+            <h3 class="font-display text-2xl font-black text-white mb-4">Tradicional</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-8">
+              Clássica, robusta, intemporal. A linha Tradicional entrega solidez, espaço e beleza que nunca sai de moda — para famílias que querem aproveitar de verdade.
+            </p>
+            <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+               class="group/link inline-flex items-center gap-2 text-gold-400 text-xs tracking-widest uppercase font-bold hover:text-gold-300 transition-colors">
+              Solicitar Orçamento
+              <i class="fas fa-arrow-right transition-transform duration-300 group-hover/link:translate-x-2"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 02 — Bonaire (featured, lifted) -->
+        <div class="tilt card-glow bg-navy-900 overflow-hidden group lg:-mt-10"
+             data-card style="opacity:0; transform:translateY(60px);">
+          <div class="relative overflow-hidden" style="height:260px;">
+            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                 alt="Piscina Bonaire Splash">
+            <div class="absolute inset-0" style="background: linear-gradient(to top, #0a1628 0%, transparent 60%);"></div>
+            <div class="absolute top-4 right-4 border border-gold-500/50 text-gold-400 text-xs px-3 py-1 tracking-widest font-semibold">02</div>
+            <div class="absolute top-4 left-4 bg-gold-500 text-navy-900 text-xs px-3 py-1 tracking-widest font-black uppercase">Destaque</div>
+          </div>
+          <div class="p-8">
+            <span class="gold-line mb-5"></span>
+            <h3 class="font-display text-2xl font-black text-white mb-4">Bonaire</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-8">
+              Inspirada no design europeu, a Bonaire combina elegância arquitetônica com funcionalidade. Ideal para residências que valorizam estética e sofisticação acima de tudo.
+            </p>
+            <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+               class="group/link inline-flex items-center gap-2 text-gold-400 text-xs tracking-widest uppercase font-bold hover:text-gold-300 transition-colors">
+              Solicitar Orçamento
+              <i class="fas fa-arrow-right transition-transform duration-300 group-hover/link:translate-x-2"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 03 — Tropical -->
+        <div class="tilt card-glow bg-navy-900 overflow-hidden group"
+             data-card style="opacity:0; transform:translateY(60px);">
+          <div class="relative overflow-hidden" style="height:260px;">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"
+                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                 alt="Piscina Tropical Splash">
+            <div class="absolute inset-0" style="background: linear-gradient(to top, #0a1628 0%, transparent 60%);"></div>
+            <div class="absolute top-4 right-4 border border-gold-500/50 text-gold-400 text-xs px-3 py-1 tracking-widest font-semibold">03</div>
+          </div>
+          <div class="p-8">
+            <span class="gold-line mb-5"></span>
+            <h3 class="font-display text-2xl font-black text-white mb-4">Tropical</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-8">
+              Para quem quer trazer o resort para casa. A linha Tropical tem o DNA do lazer extremo — formas e acabamentos que remetem ao prazer de viver bem sob o sol.
+            </p>
+            <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+               class="group/link inline-flex items-center gap-2 text-gold-400 text-xs tracking-widest uppercase font-bold hover:text-gold-300 transition-colors">
+              Solicitar Orçamento
+              <i class="fas fa-arrow-right transition-transform duration-300 group-hover/link:translate-x-2"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROCESSO ==================== -->
+  <section id="processo" class="py-32 bg-navy-900 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-24 items-center">
+
+        <!-- Left: heading + image -->
+        <div class="proc-left" style="opacity:0; transform:translateX(-40px);">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="h-px w-10 bg-gold-500"></div>
+            <span class="text-gold-400 text-xs tracking-[0.3em] uppercase font-semibold">Como Funciona</span>
+          </div>
+          <h2 class="font-display font-black text-white mb-8 leading-tight" style="font-size: clamp(2rem, 3.5vw, 2.8rem);">
+            Do Projeto à<br>
+            <span class="gold-shimmer">Primeira Mergulhada</span>
+          </h2>
+          <p class="text-white/50 leading-relaxed mb-12">
+            Cada piscina Splash é única. Seguimos um processo rigoroso para garantir que o resultado final supere suas expectativas em design, qualidade e durabilidade.
+          </p>
+          <div class="relative overflow-hidden border border-gold-500/20" style="height:280px;">
+            <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=700&q=80"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                 alt="Processo Splash">
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,22,40,0.6) 0%, transparent 60%);"></div>
+          </div>
+        </div>
+
+        <!-- Right: steps -->
+        <div class="proc-right space-y-0" style="opacity:0; transform:translateX(40px);">
+
+          <div class="flex gap-6 pb-2">
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 border border-gold-500 flex items-center justify-center text-gold-400 font-display font-black text-xs flex-shrink-0">01</div>
+              <div class="w-px flex-1 step-connector mt-2 min-h-[64px]"></div>
+            </div>
+            <div class="pt-1 pb-8">
+              <h4 class="text-white font-bold mb-2 text-sm tracking-wide">Consultoria e Projeto</h4>
+              <p class="text-white/45 text-sm leading-relaxed">Entendemos seu espaço, estilo e necessidades. Desenvolvemos o projeto ideal para a sua área de lazer.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-2">
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 border border-gold-500 flex items-center justify-center text-gold-400 font-display font-black text-xs flex-shrink-0">02</div>
+              <div class="w-px flex-1 step-connector mt-2 min-h-[64px]"></div>
+            </div>
+            <div class="pt-1 pb-8">
+              <h4 class="text-white font-bold mb-2 text-sm tracking-wide">Fabricação com Controle de Qualidade</h4>
+              <p class="text-white/45 text-sm leading-relaxed">Cada piscina passa por produção rigorosa, com inspeções em todas as etapas e materiais selecionados.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-2">
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 border border-gold-500 flex items-center justify-center text-gold-400 font-display font-black text-xs flex-shrink-0">03</div>
+              <div class="w-px flex-1 step-connector mt-2 min-h-[64px]"></div>
+            </div>
+            <div class="pt-1 pb-8">
+              <h4 class="text-white font-bold mb-2 text-sm tracking-wide">Instalação Profissional</h4>
+              <p class="text-white/45 text-sm leading-relaxed">Equipe especializada cuida de toda a instalação, garantindo perfeição nos detalhes e acabamento impecável.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 bg-gold-500 flex items-center justify-center text-navy-900 font-black text-sm flex-shrink-0">✓</div>
+            </div>
+            <div class="pt-1">
+              <h4 class="text-gold-400 font-bold mb-2 text-sm tracking-wide">Entrega e Satisfação Total</h4>
+              <p class="text-white/45 text-sm leading-relaxed">Sua piscina pronta para o primeiro mergulho. Com garantia completa e suporte da Splash.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERIA ==================== -->
+  <section id="galeria" class="py-32 overflow-hidden" style="background: #04080f;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <div class="h-px w-12 bg-gold-500"></div>
+          <span class="text-gold-400 text-xs tracking-[0.35em] uppercase font-semibold">Portfólio</span>
+          <div class="h-px w-12 bg-gold-500"></div>
+        </div>
+        <h2 class="font-display font-black text-white" style="font-size: clamp(2rem, 4vw, 3.2rem);">
+          Projetos que <span class="gold-shimmer">Inspiram</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Drag-scroll gallery -->
+    <div class="drag-gallery overflow-x-auto pb-4 px-6" id="galleryScroll"
+         style="scrollbar-width: none; -ms-overflow-style: none;">
+      <div class="flex gap-4" style="width: max-content;">
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:340px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:260px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&q=80"
+               class="w-full h-full object-cover" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:400px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=80"
+               class="w-full h-full object-cover" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:300px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80"
+               class="w-full h-full object-cover" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:360px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=700&q=80"
+               class="w-full h-full object-cover" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+        <div class="group relative overflow-hidden flex-shrink-0 border border-gold-500/15 hover:border-gold-500/50 transition-colors" style="width:280px; height:420px;">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"
+               class="w-full h-full object-cover" style="transition: transform 0.7s ease;" alt="Portfólio Splash">
+          <div class="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+               style="background: linear-gradient(to top, rgba(4,8,15,0.8) 0%, transparent 50%);">
+            <span class="text-gold-400 text-xs tracking-widest uppercase font-semibold">Ver Projeto</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="text-center mt-8 px-6">
+      <p class="text-white/20 text-xs tracking-widest uppercase flex items-center justify-center gap-2">
+        <i class="fas fa-arrows-left-right"></i> Arraste para explorar
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BANNER ==================== -->
+  <section class="py-32 relative overflow-hidden bg-navy-900">
+    <!-- Top gold line -->
+    <div class="absolute top-0 inset-x-0 h-px" style="background: linear-gradient(to right, transparent, #d4af37, transparent);"></div>
+    <!-- Bottom gold line -->
+    <div class="absolute bottom-0 inset-x-0 h-px" style="background: linear-gradient(to right, transparent, #d4af37, transparent);"></div>
+    <!-- Rotating diamond -->
+    <div class="absolute top-1/2 left-1/2 w-[500px] h-[500px] border border-gold-500/8 pointer-events-none"
+         style="transform: translate(-50%,-50%) rotate(45deg);"></div>
+    <div class="absolute top-1/2 left-1/2 w-[300px] h-[300px] border border-gold-500/8 pointer-events-none"
+         style="transform: translate(-50%,-50%) rotate(45deg);"></div>
+
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <div class="h-px w-12 bg-gold-500"></div>
+        <span class="text-gold-400 text-xs tracking-[0.35em] uppercase font-semibold">Pronto para começar?</span>
+        <div class="h-px w-12 bg-gold-500"></div>
+      </div>
+
+      <h2 class="font-display font-black text-white mb-6 leading-tight" style="font-size: clamp(2.2rem, 5vw, 4rem);">
+        Transforme Sua Casa<br>
+        <span class="gold-shimmer">Num Destino de Luxo</span>
+      </h2>
+
+      <p class="text-white/55 text-lg mb-14 max-w-lg mx-auto leading-relaxed">
+        Solicite um orçamento sem compromisso e descubra qual linha Splash foi feita para o seu espaço.
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="https://wa.me/5528999523778" target="_blank" rel="noopener"
+           class="magnetic flex items-center gap-3 bg-gold-500 text-navy-900 px-10 py-5 font-black text-xs tracking-widest uppercase hover:bg-gold-400 transition-colors duration-300"
+           style="box-shadow: 0 0 60px rgba(212,175,55,0.35);">
+          <i class="fab fa-whatsapp text-base"></i> Solicitar Orçamento Grátis
+        </a>
+        <a href="tel:+5528999523778"
+           class="flex items-center gap-3 border border-gold-500/40 text-gold-400 px-10 py-5 font-semibold text-xs tracking-widest uppercase hover:border-gold-400 hover:text-gold-300 transition-all duration-300">
+          <i class="fas fa-phone text-xs"></i> (28) 99952-3778
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTATO ==================== -->
+  <section id="contato" class="py-32 bg-navy-950 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-20 items-start">
+
+        <!-- Info -->
+        <div class="contact-info" style="opacity:0; transform:translateX(-40px);">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="h-px w-10 bg-gold-500"></div>
+            <span class="text-gold-400 text-xs tracking-[0.3em] uppercase font-semibold">Localização</span>
+          </div>
+          <h2 class="font-display font-black text-white mb-14 leading-tight" style="font-size: clamp(2rem, 3vw, 2.6rem);">
+            Venha Nos <span class="gold-shimmer">Visitar</span>
+          </h2>
+
+          <div class="space-y-10">
+
+            <div class="flex gap-5">
+              <div class="w-12 h-12 border border-gold-500/30 flex items-center justify-center text-gold-500 flex-shrink-0 hover:border-gold-500 transition-colors">
+                <i class="fas fa-map-marker-alt text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-white/30 text-xs tracking-widest uppercase mb-2 font-semibold">Endereço</h4>
+                <p class="text-white font-medium leading-relaxed">BR-482, 2416 — Alvaro Tavares (União)<br>Cachoeiro de Itapemirim - ES · CEP 29316-258</p>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-12 h-12 border border-gold-500/30 flex items-center justify-center text-gold-500 flex-shrink-0 hover:border-gold-500 transition-colors">
+                <i class="fas fa-phone text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-white/30 text-xs tracking-widest uppercase mb-2 font-semibold">Telefone & WhatsApp</h4>
+                <a href="tel:+5528999523778" class="text-white font-medium hover:text-gold-400 transition-colors">(28) 99952-3778</a>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-12 h-12 border border-gold-500/30 flex items-center justify-center text-gold-500 flex-shrink-0 hover:border-gold-500 transition-colors">
+                <i class="fas fa-clock text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-white/30 text-xs tracking-widest uppercase mb-3 font-semibold">Horário</h4>
+                <div class="space-y-2">
+                  <div class="flex gap-8 text-sm">
+                    <span class="text-white/40 w-32">Quinta — Sexta</span>
+                    <span class="text-white font-semibold">08:00 – 18:00</span>
+                  </div>
+                  <div class="flex gap-8 text-sm">
+                    <span class="text-white/40 w-32">Sábado</span>
+                    <span class="text-white font-semibold">08:00 – 13:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-12 h-12 border border-gold-500/30 flex items-center justify-center text-gold-500 flex-shrink-0 hover:border-gold-500 transition-colors">
+                <i class="fas fa-map text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-white/30 text-xs tracking-widest uppercase mb-2 font-semibold">Área Atendida</h4>
+                <p class="text-white font-medium">Cachoeiro de Itapemirim e região</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="contact-map relative" style="opacity:0; transform:translateX(40px);">
+          <div class="border border-gold-500/20 overflow-hidden" style="height: 520px;">
+            <iframe
+              src="https://maps.google.com/maps?q=BR-482+2416+Cachoeiro+de+Itapemirim+ES&output=embed&hl=pt-BR"
+              class="w-full h-full map-dark"
+              allowfullscreen loading="lazy"
+              title="Localização Piscinas Splash">
+            </iframe>
+          </div>
+          <div class="absolute -bottom-4 -right-4 w-full h-full border border-gold-500/15 pointer-events-none -z-10"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gold-500/15" style="background: #02050c;">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="relative w-7 h-7">
+              <div class="absolute inset-0 border border-gold-500 rotate-45"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-gold-500 rotate-45"></div>
+              </div>
+            </div>
+            <span class="font-display text-lg font-bold text-white">
+              Piscinas <em class="not-italic text-gold-500">Splash</em>
+            </span>
+          </div>
+          <p class="text-white/30 text-sm leading-relaxed max-w-xs mb-8">
+            Design sofisticado, formas arredondadas e qualidade que garante sua total satisfação. Transformamos espaços em destinos de lazer.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 border border-gold-500/25 flex items-center justify-center text-white/30 hover:border-gold-500 hover:text-gold-400 transition-all text-sm">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="w-9 h-9 border border-gold-500/25 flex items-center justify-center text-white/30 hover:border-gold-500 hover:text-gold-400 transition-all text-sm">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/5528999523778" target="_blank"
+               class="w-9 h-9 border border-gold-500/25 flex items-center justify-center text-white/30 hover:border-gold-500 hover:text-gold-400 transition-all text-sm">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-white/70 text-xs tracking-widest uppercase font-bold mb-6">Linhas</h5>
+          <ul class="space-y-3">
+            <li><a href="#linhas" class="text-white/30 text-sm hover:text-gold-400 transition-colors">Tradicional</a></li>
+            <li><a href="#linhas" class="text-white/30 text-sm hover:text-gold-400 transition-colors">Bonaire</a></li>
+            <li><a href="#linhas" class="text-white/30 text-sm hover:text-gold-400 transition-colors">Tropical</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white/70 text-xs tracking-widest uppercase font-bold mb-6">Contato</h5>
+          <ul class="space-y-4">
+            <li class="flex gap-2 items-start text-white/30 text-sm">
+              <i class="fas fa-phone text-gold-500 mt-0.5 text-xs flex-shrink-0"></i>(28) 99952-3778
+            </li>
+            <li class="flex gap-2 items-start text-white/30 text-sm">
+              <i class="fas fa-map-marker-alt text-gold-500 mt-0.5 text-xs flex-shrink-0"></i>BR-482, 2416 — Cachoeiro de Itapemirim
+            </li>
+            <li class="flex gap-2 items-start text-white/30 text-sm">
+              <i class="fas fa-clock text-gold-500 mt-0.5 text-xs flex-shrink-0"></i>Qui–Sex: 08h–18h · Sáb: 08h–13h
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="py-6 border-t border-gold-500/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <span class="text-white/20 text-xs">© 2025 Piscinas Splash. Todos os direitos reservados.</span>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/20 text-xs hover:text-white/40 transition-colors">Política de Privacidade</a>
+          <a href="#" class="text-white/20 text-xs hover:text-white/40 transition-colors">Termos de Uso</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ---- Caustic canvas ---- */
+    const canvas = document.getElementById('causticCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function resizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    (function drawCaustics() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < 7; i++) {
+        const x = canvas.width  / 2 + Math.sin(t * 0.35 + i * 1.05) * canvas.width  * 0.42;
+        const y = canvas.height / 2 + Math.cos(t * 0.28 + i * 0.90) * canvas.height * 0.38;
+        const r = 160 + Math.sin(t * 0.6 + i) * 90;
+        const a = 0.028 + Math.sin(t * 0.45 + i) * 0.012;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(212,175,55,${a})`);
+        g.addColorStop(1, 'rgba(212,175,55,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      t += 0.007;
+      requestAnimationFrame(drawCaustics);
+    })();
+
+    /* ---- Particles ---- */
+    const particleContainer = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+      const p   = document.createElement('div');
+      const sz  = Math.random() * 2.5 + 0.8;
+      const dur = Math.random() * 9 + 7;
+      const del = Math.random() * 6;
+      p.style.cssText = `
+        position:absolute; border-radius:50%; pointer-events:none;
+        width:${sz}px; height:${sz}px;
+        background: rgba(212,175,55,${Math.random() * 0.55 + 0.2});
+        left:${Math.random() * 100}%; bottom:0;
+        animation: float-particle ${dur}s ease-in-out ${del}s infinite;
+      `;
+      particleContainer.appendChild(p);
+    }
+
+    /* ---- Navbar ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 70) {
+        navbar.style.cssText += 'background:rgba(4,8,15,0.96);backdrop-filter:blur(28px);padding:12px 0;border-bottom:1px solid rgba(212,175,55,0.15);';
+      } else {
+        navbar.style.cssText += 'background:transparent;backdrop-filter:none;padding:24px 0;border-bottom:none;';
+      }
+    }, { passive: true });
+
+    /* ---- Mobile menu ---- */
+    document.getElementById('burgerBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    function closeMob() { document.getElementById('mobileMenu').classList.add('hidden'); }
+
+    /* ---- Hero GSAP intro ---- */
+    gsap.timeline({ delay: 0.2 })
+      .to('#h-label', { opacity:1, y:0, duration:0.9, ease:'power3.out' })
+      .to('#h-title', { opacity:1, y:0, duration:1.1, ease:'power3.out' }, '-=0.5')
+      .to('#h-sub',   { opacity:1, y:0, duration:0.9, ease:'power3.out' }, '-=0.6')
+      .to('#h-ctas',  { opacity:1, y:0, duration:0.8, ease:'power3.out' }, '-=0.5');
+
+    /* ---- Counter ---- */
+    document.querySelectorAll('[data-count]').forEach(el => {
+      ScrollTrigger.create({
+        trigger: el, start: 'top 88%', once: true,
+        onEnter() {
+          const target = +el.dataset.count;
+          gsap.fromTo({ v:0 }, { v: target, duration: 2, ease: 'power2.out',
+            onUpdate() { el.textContent = Math.round(this.targets()[0].v); },
+            onComplete() { el.textContent = target; }
+          });
+        }
+      });
+    });
+
+    /* ---- Trust items stagger ---- */
+    gsap.from('.trust-item', {
+      scrollTrigger: { trigger: '#trust', start: 'top 85%' },
+      y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out'
+    });
+
+    /* ---- About ---- */
+    gsap.to('.about-img', {
+      scrollTrigger: { trigger: '#sobre', start: 'top 70%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out'
+    });
+    gsap.to('.about-content', {
+      scrollTrigger: { trigger: '#sobre', start: 'top 70%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out', delay:0.15
+    });
+
+    /* ---- Cards stagger ---- */
+    document.querySelectorAll('[data-card]').forEach((el, i) => {
+      gsap.to(el, {
+        scrollTrigger: { trigger: '#linhas', start: 'top 72%' },
+        opacity:1, y:0, duration:1, delay: i * 0.15, ease:'power3.out'
+      });
+    });
+
+    /* ---- Process ---- */
+    gsap.to('.proc-left', {
+      scrollTrigger: { trigger: '#processo', start: 'top 72%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out'
+    });
+    gsap.to('.proc-right', {
+      scrollTrigger: { trigger: '#processo', start: 'top 72%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out', delay:0.2
+    });
+
+    /* ---- Contact ---- */
+    gsap.to('.contact-info', {
+      scrollTrigger: { trigger: '#contato', start: 'top 75%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out'
+    });
+    gsap.to('.contact-map', {
+      scrollTrigger: { trigger: '#contato', start: 'top 75%' },
+      opacity:1, x:0, duration:1.1, ease:'power3.out', delay:0.2
+    });
+
+    /* ---- Hero parallax ---- */
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.28}px)`;
+    }, { passive: true });
+
+    /* ---- 3D Tilt ---- */
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transition = 'transform 0.08s ease';
+        card.style.transform  = `perspective(1000px) rotateY(${x*12}deg) rotateX(${-y*8}deg) translateZ(10px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.6s cubic-bezier(0.23,1,0.32,1)';
+        card.style.transform  = 'perspective(1000px) rotateY(0) rotateX(0) translateZ(0)';
+      });
+    });
+
+    /* ---- Drag-to-scroll gallery ---- */
+    const gal = document.getElementById('galleryScroll');
+    let isDown = false, startX, scrollLeft;
+    gal.addEventListener('mousedown',  e => { isDown = true; startX = e.pageX - gal.offsetLeft; scrollLeft = gal.scrollLeft; });
+    gal.addEventListener('mouseleave', () => { isDown = false; });
+    gal.addEventListener('mouseup',    () => { isDown = false; });
+    gal.addEventListener('mousemove',  e => {
+      if (!isDown) return;
+      e.preventDefault();
+      gal.scrollLeft = scrollLeft - (e.pageX - gal.offsetLeft - startX) * 1.6;
+    });
+
+    /* ---- Magnetic buttons ---- */
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width  / 2) * 0.22;
+        const y = (e.clientY - r.top  - r.height / 2) * 0.22;
+        btn.style.transition = 'transform 0.2s ease';
+        btn.style.transform  = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transition = 'transform 0.5s cubic-bezier(0.23,1,0.32,1)';
+        btn.style.transform  = 'translate(0,0)';
+      });
+    });
+
+    /* ---- Smooth scroll ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const el = document.querySelector(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>
